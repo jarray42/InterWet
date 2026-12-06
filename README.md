@@ -4,7 +4,7 @@ A Python implementation of the post-processing and screening methodology in:
 
 A. Jarray, H. Wijshoff, J. A. Luiken and W. K. den Otter, **Systematic approach for wettability prediction using molecular dynamics simulations**, *Soft Matter* **16**, 4299–4310 (2020). [DOI: 10.1039/D0SM00197J](https://doi.org/10.1039/D0SM00197J).
 
-This addition complements the existing `Water/` and `Acetone/` LAMMPS examples. It implements the downstream calculations that were previously carried out manually using spreadsheets and MATLAB. It does not replace the force-field parameterisation or claim to reproduce the molecular simulations independently.
+The package also contains `Water/` and `Acetone/` LAMMPS examples.  
 
 ## Installation and quick start
 
