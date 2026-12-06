@@ -1,4 +1,4 @@
-# MD_Wetting — Python prediction and validation tools
+# InterWet — Python prediction and validation tools
 
 A Python implementation of the post-processing and screening methodology in:
 
