@@ -25,8 +25,8 @@ The `--show` option opens the rotatable Matplotlib 3D figure in an interactive d
 
 ## Workflow
 
-1. Prepare an equilibrated molecular system using EMC, MAPS or another appropriate builder and an explicitly justified force field. Use the existing LAMMPS examples as historical inputs, not as validated current templates.
-2. Obtain time-resolved **signed intermolecular** dispersion, electrostatic and hydrogen-bond energies, with a consistent treatment of long-range electrostatics. For the article's NVT protocol, use the final 20 ps of a 200 ps run with a 1 fs timestep.
+1. Prepare an equilibrated molecular system using EMC, MAPS or another appropriate builder and an explicitly justified force field. Use the existing LAMMPS examples as historical inputs.
+2. Obtain time-resolved **intermolecular** dispersion, electrostatic and hydrogen-bond energies, with a consistent treatment of long-range electrostatics. For the article's NVT protocol, use the final 20 ps of a 200 ps run with a 1 fs timestep.
 3. Calculate Hansen solubility components using Eq. (4), and compute the total with Eq. (3). Supply accessible volume and surface area from the published table, an external geometry calculator, or the optional numerical XYZ routine described below.
 4. Calculate surface tension (liquids) or surface free energy (solids) using Eq. (7), contact angles using Eq. (10), and screen liquids using the 3D wettability space. Equations (5), (6), and (9) are also implemented for inputs with a physical molar volume.
 
@@ -68,14 +68,11 @@ python MD_Wetting.py geometry examples/water.xyz --probe mean-heavy --points 327
 
 Supply a standard XYZ file for a **single, unwrapped molecule** (or polymer oligomer). Optionally append a van der Waals radius in Å to each atom line: `O x y z 1.4`. The algorithm integrates the exposed portions of the union of probe-expanded atomic spheres using Fibonacci quadrature; volume is computed through the divergence theorem. It is an approximate solvent-accessible geometry calculator, not a byte-for-byte reconstruction of MAPS/Richmond. Use the same probe/radius convention for solids and liquids; test convergence against a larger point count. `mean-heavy` averages non-hydrogen atom radii as an explicit approximation inspired by the spreadsheet's heavy-atom counts. The article does not specify every radius; defaults for H, S and Cl are conventional assumptions, and supplied per-atom radii override defaults. The article's listed C, N, O, Si, F and Br radii are implemented. The original VMD input uses another radius convention; those values are not silently substituted. For exact numerical reproduction of the published work, use its tabulated geometry values, not the optional estimator. The example XYZ coordinates are the first three atoms of the supplied water data file, not a newly equilibrated conformation.
 
-### New materials
+### Python materials
 
 Create a CSV following `examples/custom_materials.csv`, with columns `name,delta_d,delta_p,delta_h,volume_A3,area_A2,molar_volume_cm3_mol`. The last column is optional for Eqs. (7) and (10), but mandatory for Eqs. (5), (6) and (9). Use the same molecular size/oligomer convention as the article. The accessible volume is not the molar volume and neither is the simulation box volume.
 
-```bash
-python MD_Wetting.py predict Acetone PTFE --data examples/custom_materials.csv
-python MD_Wetting.py predict Acetone PTFE --data examples/custom_materials.csv --surface-equation 6 --angle-equation 9 --beta 0.632
-```
+ 
 
 The example contains Acetone and PTFE with data from the published table, with molar volumes from the surface workbook (the polymer's molar-volume convention should be verified before interpreting Eq. 9). Equation (10) is the default and does not require molar volume. Use `--total-only` only to explore the alternative approximation discussed in the paper for predominantly dispersive PP and PS substrates; it is not the default and does not use three-component weighting.
 
@@ -105,13 +102,11 @@ The raw Table 1 comparison flags Diethylene glycol, Trisilane, PS, Paraffin oil 
 
 ## Important legacy simulation issues before a full numerical release
 
-The existing LAMMPS inputs and uploaded `TXL_run.in` have **not** been overwritten. They should be checked and executed with a documented LAMMPS version before being described as verified production inputs.
+ 
 
 - The original water `.data` has diagonal Pair Coeffs (H: 0.013, 1.098; O: 0.274, 3.608). The supplied `water(1).data` removes this section for hybrid pair coefficients. The current input's cross coefficient 0.002249061, 2.851650799 corresponds instead to the different oxygen self parameters 0.0598, 3.2 in worksheet `2` of the mixing workbook. With the self parameters actually in the water data, sixth-power mixing gives 0.00336154972409, 3.21478799199. Verify whether explicit unlike-pair parameters were intentionally calibrated; do not silently replace them.
 - Water hydrogen type is 1 in the data (O is 2); check the `hbond/dreiding/lj` coefficient syntax against the intended donor/acceptor and H atom. The acetone example also changes its H-bond parameter between dynamics and rerun. Do not select a new parameter without checking the intended force field.
-- The legacy rerun excludes intramolecular neighbours while retaining Ewald, and its pair `ecoul` does not include reciprocal-space energy. A consistent intermolecular energy decomposition needs a separately verified implementation. The signed-energy reader is deliberately not a replacement for that physics.
-- The water demonstration runs 20,000 steps (20 ps), compared with 200,000 steps (200 ps) in the article. PCFF/class-II and CHARMM examples are documented in the tutorial; they are not identical to the exact DREIDING/12-6 protocol in Section 2.2. Do not claim that they reproduce the article's parameterisation without validation.
-- The current `pcff.frc` and templates originate from a third-party force field; redistribution terms must be checked before publishing them. They are intentionally not bundled with these additions.
+ 
 
 ## Limitations
 
