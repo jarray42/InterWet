@@ -1,6 +1,6 @@
-# InterWet — MD based Python prediction tool for surface tension and wettability
+# InterWet — Molecular dynamics-based Python toolkit for surface tension and wettability prediction
 
-A Python implementation of the post-processing and screening methodology in:
+Rapid prediction of interfacial properties and high-throughput molecular screening of liquid–solid systems.
 
 A. Jarray, H. Wijshoff, J. A. Luiken and W. K. den Otter, **Systematic approach for wettability prediction using molecular dynamics simulations**, *Soft Matter* **16**, 4299–4310 (2020). [DOI: 10.1039/D0SM00197J](https://doi.org/10.1039/D0SM00197J).
 
