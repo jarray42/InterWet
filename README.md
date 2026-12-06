@@ -57,7 +57,7 @@ python MD_Wetting.py mix /path/to/EMC/water.data
 python MD_Wetting.py mix data/water_pair_coeffs.csv > pair_coeffs.in
 ```
 
-The CSV columns are `atom_type,epsilon,sigma` (kcal/mol, Å). The `.data` reader extracts only diagonal two-parameter `Pair Coeffs` sections. The program generates all unique pairs using the sixth-power mixing rule, matching the Class_mix_calculator workbook. `--rule arithmetic` uses geometric epsilon/arithmetic sigma; `--rule geometric` uses geometric epsilon and sigma. Explicitly choose a rule and `--style` appropriate to the force field. Generating commands does not modify the source data file or automatically infer donor/acceptor assignments.
+The CSV columns are `atom_type,epsilon,sigma` (kcal/mol, Å). The `.data` reader extracts only diagonal two-parameter `Pair Coeffs` sections. The program generates all unique pairs using the sixth-power mixing rule.
 
 ### Molecular geometry (optional approximation)
 
@@ -88,13 +88,7 @@ The example contains Acetone and PTFE with data from the published table, with m
 
 ## Validation and provenance
 
-`data/paper_table1.csv` transcribes all 74 published Table 1 rows (rounded values), including missing experimental data and printed inconsistencies. Experimental ranges are averaged for comparison, as described in the article. The default `data/screening_materials.csv` differs in **one documented input**: Trisilane accessible area is 367.48 Å² from the supplied workbook cell Z40 rather than 67.5 Å² in the printed table. All original table values are preserved in `paper_table1.csv`; use `--data data/paper_table1.csv` to reproduce them literally. Additional discrepancies remain flagged in `source_note`. No experimental values or fit coefficients are changed to improve agreement.
-
-The source workbooks were used to extract cached numeric inputs and validation targets (not to infer new experimental results):
-
-- `workbook_surface.csv`: 73 usable material rows with complete HSP/geometry data and cached Eq. 7 results, from sheet `Surface tension and data` (columns C:E, Y:Z, AB). This includes materials and versions of values that differ from the final publication, such as ethylene glycol and POM.
-- `workbook_contact_materials.csv` and `workbook_contact_experiments.csv`: the original contact worksheet inputs and 64 numerical experimental observations from eight polymers. Note that P/Q are area/volume respectively despite the headings in row 24. Some spreadsheet angle formulas use total HSP or differing b values; the program calculates a single consistent Eq. (10) and does not force agreement with those alternative formulas. The workbook's `O=(Q/P)^3` is a geometry surrogate, not a physical molar volume.
-- `workbook_mixing_checks.csv`: 169 cached pair-coefficient calculations across the seven worksheets of Class_mix_calculator.xlsx.
+ 
 
 Run `validate` to regenerate the parity plots, detailed tables, and JSON summary. Cached surface tensions are reproduced within 1.5e-14 mN/m using the workbook alpha. All mixing values agree within floating-point precision. For the 64 supplied contact-angle observations, consistent Eq. (10) with b=0.6255 and workbook material inputs gives MAE about 5.15 degrees and RMSE about 7.83 degrees. These are recalculations against supplied datasets, not new independent experimental validation. Reported aggregate deviations in the article are not assumed to be the same statistic as MAE/RMSE.
 
@@ -107,16 +101,13 @@ The raw Table 1 comparison flags Diethylene glycol, Trisilane, PS, Paraffin oil 
 - The original water `.data` has diagonal Pair Coeffs (H: 0.013, 1.098; O: 0.274, 3.608). The supplied `water(1).data` removes this section for hybrid pair coefficients. The current input's cross coefficient 0.002249061, 2.851650799 corresponds instead to the different oxygen self parameters 0.0598, 3.2 in worksheet `2` of the mixing workbook. With the self parameters actually in the water data, sixth-power mixing gives 0.00336154972409, 3.21478799199. Verify whether explicit unlike-pair parameters were intentionally calibrated; do not silently replace them.
 - Water hydrogen type is 1 in the data (O is 2); check the `hbond/dreiding/lj` coefficient syntax against the intended donor/acceptor and H atom. The acetone example also changes its H-bond parameter between dynamics and rerun. Do not select a new parameter without checking the intended force field.
  
-
-## Limitations
-
-The semi-empirical approach assumes smooth, chemically homogeneous surfaces and equilibrium contact angles; it does not calculate advancing/receding hysteresis or explicitly simulate a droplet. Predictions for strongly polar liquids on dispersive polymers such as PS and PP can be biased. Neither liquid mixtures nor dynamic surfactant adsorption are modelled by a simple linear mixing assumption; obtain their actual HSPs from an appropriate calculation. Refer to Section 3 and the conclusions of the paper for the model limitations.
+ 
 
 ## Citation and licence
 
 Cite the 2020 article above. The existing MD_Wetting repository has a CC0 licence. Retain the repository's licence for the new code subject to the maintainer's approval; the published table is attributed to the article (CC BY 3.0). Spreadsheet-derived material was supplied by the maintainer for this draft; verify its public redistribution rights before publishing. No full proprietary force-field files or original workbooks are included. `CITATION.cff` points to the scientific article; no software DOI or release version is invented.
 
-## Original LAMMPS tutorial and additional citation
+## Citation
 
 Scripts for computing the solubility parameter, surface tension, and wetting properties of liquids
 
