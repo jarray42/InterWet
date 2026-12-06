@@ -1,0 +1,65 @@
+liquid,substrate,experimental_angle_deg,workbook_cached_angle,source_cell
+Water,PMMA,76.0,79.70233976193263,S4
+Water,Teflon 2,111.0,116.85268073126736,U4
+Water,PP (polypropylene),101.0,108.02997195628141,X4
+Water,PC,91.0,83.02364235424173,AB4
+Water,polyethylene terephthalate (PET),79.9,80.83216241427988,AF4
+Water,Polyoxymethylene (POM),72.1,75.925957733855,AJ4
+Water,PVA,73.4,70.37690035240462,AP4
+Water,PS,88.0,100.81291728711122,AT4
+Glycerol,PMMA,71.0,68.8206365658226,S5
+Glycerol,Teflon 2,104.0,112.47714556800278,U5
+Glycerol,PP (polypropylene),92.0,105.70019950492579,X5
+Glycerol,PC,80.0,73.82048565527711,AB5
+Glycerol,polyethylene terephthalate (PET),68.1,70.76632437132983,AF5
+Glycerol,Polyoxymethylene (POM),69.7,64.0768849901174,AJ5
+Glycerol,PVA,60.3,56.63400342876418,AP5
+Glycerol,PS,77.0,94.69546580578567,AT5
+Formamide,PMMA,56.0,56.82574402296911,S6
+Formamide,Teflon 2,99.0,105.26874232117576,U6
+Formamide,PP (polypropylene),84.0,97.35012944777223,X6
+Formamide,PC,69.0,61.60816441645736,AB6
+Formamide,polyethylene terephthalate (PET),60.01,58.4961043427156,AF6
+Formamide,Polyoxymethylene (POM),55.5,51.36614583981973,AJ6
+Formamide,PVA,32.3,43.173312054593964,AP6
+Formamide,PS,66.0,84.76973836851086,AT6
+Ethylene glycol,PMMA,55.0,53.014519977756805,S7
+Ethylene glycol,Teflon 2,92.0,101.84852707685491,U7
+Ethylene glycol,PP (polypropylene),67.0,93.10364775822705,X7
+Ethylene glycol,PC,63.0,54.85757828452552,AB7
+Ethylene glycol,polyethylene terephthalate (PET),50.82,52.784560046961666,AF7
+Ethylene glycol,Polyoxymethylene (POM),54.6,46.840830680522316,AJ7
+Ethylene glycol,PVA,32.1,37.75021405883314,AP7
+Ethylene glycol,PS,62.7,80.31708881758031,AT7
+Heptane,PMMA,0.0,#NUM!,S8
+Heptane,Teflon 2,24.0,26.78872795064584,U8
+Heptane,PP (polypropylene),0.0,#NUM!,X8
+Heptane,PC,0.0,#NUM!,AB8
+1-Bromonaphthalene,PMMA,31.0,50.93570494262106,S9
+1-Bromonaphthalene,Teflon 2,76.0,77.06583496186683,U9
+1-Bromonaphthalene,PP (polypropylene),49.0,60.603643388094234,X9
+1-Bromonaphthalene,PC,12.0,13.200734013202096,AB9
+Octane,PMMA,0.0,#NUM!,S10
+Octane,Teflon 2,29.0,35.60260831704049,U10
+Octane,PP (polypropylene),0.0,#NUM!,X10
+Octane,PC,0.0,#NUM!,AB10
+Nonane,PMMA,0.0,#NUM!,S11
+Nonane,Teflon 2,35.0,38.847922170577604,U11
+Nonane,PP (polypropylene),0.0,#NUM!,X11
+Nonane,PC,0.0,#NUM!,AB11
+Decane,PMMA,0.0,#NUM!,S12
+Decane,Teflon 2,39.0,41.48832863337787,U12
+Decane,PP (polypropylene),0.0,#NUM!,X12
+Decane,PC,0.0,#NUM!,AB12
+Dodecane,PMMA,0.0,#NUM!,S13
+Dodecane,Teflon 2,44.0,44.18796979096554,U13
+Dodecane,PP (polypropylene),0.0,#NUM!,X13
+Dodecane,PC,0.0,#NUM!,AB13
+Hexadecane,PMMA,0.0,10.783345777037319,S14
+Hexadecane,Teflon 2,48.0,48.35782186156001,U14
+Hexadecane,PP (polypropylene),0.0,#NUM!,X14
+Hexadecane,PC,0.0,#NUM!,AB14
+Paraffin,PMMA,25.0,30.84118230614052,S15
+Paraffin,Teflon 2,62.0,54.01076524533692,U15
+Paraffin,PP (polypropylene),23.0,17.922512553946447,X15
+Paraffin,PC,0.0,#NUM!,AB15

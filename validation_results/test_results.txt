@@ -1,0 +1,15 @@
+test_contact_and_sphere (test_md_wetting.TestWetting.test_contact_and_sphere) ... ok
+test_contact_workbook (test_md_wetting.TestWetting.test_contact_workbook) ... ok
+test_eq9_eq10_same_geometry_factor (test_md_wetting.TestWetting.test_eq9_eq10_same_geometry_factor) ... ok
+test_geometry_analytic (test_md_wetting.TestWetting.test_geometry_analytic) ... ok
+test_hsp_signed_averaging (test_md_wetting.TestWetting.test_hsp_signed_averaging) ... ok
+test_legacy_rms (test_md_wetting.TestWetting.test_legacy_rms) ... ok
+test_mixing_workbook (test_md_wetting.TestWetting.test_mixing_workbook) ... ok
+test_pair_data (test_md_wetting.TestWetting.test_pair_data) ... ok
+test_surface_workbook (test_md_wetting.TestWetting.test_surface_workbook) ... ok
+test_table (test_md_wetting.TestWetting.test_table) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.038s
+
+OK

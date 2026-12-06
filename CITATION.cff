@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use MD_Wetting, please cite the associated article."
+title: "MD_Wetting"
+authors:
+  - family-names: Jarray
+    given-names: Ahmed
+repository-code: "https://github.com/jarray42/MD_Wetting"
+preferred-citation:
+  type: article
+  title: "Systematic approach for wettability prediction using molecular dynamics simulations"
+  authors:
+    - family-names: Jarray
+      given-names: Ahmed
+    - family-names: Wijshoff
+      given-names: Herman
+    - family-names: Luiken
+      given-names: Jurriaan A.
+    - family-names: den Otter
+      given-names: Wouter K.
+  journal: "Soft Matter"
+  volume: 16
+  start: 4299
+  end: 4310
+  year: 2020
+  doi: "10.1039/D0SM00197J"

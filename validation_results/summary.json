@@ -1,0 +1,30 @@
+{
+  "paper_gamma_all": {
+    "n": 67,
+    "MAE": 3.7095543054567837,
+    "RMSE": 10.954726050292239,
+    "bias": 1.344281240513796
+  },
+  "paper_gamma_unflagged_only": {
+    "n": 62,
+    "MAE": 2.397099807145884,
+    "RMSE": 3.143334625812574,
+    "bias": 0.04856853579308785
+  },
+  "paper_flagged_names": [
+    "Diethylene glycol",
+    "Trisilane",
+    "PS",
+    "Paraffin oil",
+    "Pentane"
+  ],
+  "workbook_surface_max_abs_difference": 1.4210854715202004e-14,
+  "mixing_max_abs_difference": 8.881784197001252e-16,
+  "workbook_contact_vs_experiment": {
+    "n": 64,
+    "MAE": 5.15363238408639,
+    "RMSE": 7.830580086659894,
+    "bias": 2.8836065930772774
+  },
+  "contact_note": "Uses workbook inputs and consistent Eq.10 b=.6255; individual workbook formula variants differ. #NUM! is not used as a numeric reference."
+}
