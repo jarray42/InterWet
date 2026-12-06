@@ -1,4 +1,4 @@
-# InterWet — Python prediction and validation tools
+# InterWet — MD based Python prediction tool for surface tension and wettability
 
 A Python implementation of the post-processing and screening methodology in:
 
